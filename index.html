@@ -5,12 +5,20 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>1/N 마주칠 확률</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;700&family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
   <div class="stage" id="stage" aria-label="돌림판: 막대나 구멍 속 원판, 덮개, 바깥 테두리, 바늘을 각각 끌어서 돌릴 수 있어요">
+    <!-- ring handles sit under the outer time ring, as in Figma -->
+    <img class="T" data-t="who" src="assets/tab_who.webp" alt="">
+    <img class="T" data-t="why" src="assets/tab_why.webp" alt="">
+    <img class="T" data-t="ride" src="assets/tab_ride.webp" alt="">
+    <img class="T" data-t="transfer" src="assets/tab_transfer.webp" alt="">
+    <img class="T" data-t="timing" src="assets/tab_timing.webp" alt="">
+    <img class="T" data-t="doing" src="assets/tab_doing.webp" alt="">
+    <img class="T" data-t="whom" src="assets/tab_whom.webp" alt="">
     <img class="L" data-k="timering" src="assets/timering.webp" alt="">
     <div class="fleet" id="trains"></div>
     <img class="L" data-k="who" src="assets/who.webp" alt="">
@@ -25,23 +33,28 @@
     <img class="L" data-k="date" src="assets/hand_date.webp" alt="">
     <img class="L" data-k="time" src="assets/hand_time.webp" alt="">
     <img src="assets/top.webp" alt="">
-    <img src="assets/hints.webp" alt="">
+    <svg class="hints" viewBox="0 0 1000 1000" aria-hidden="true"><path id="hA" d="M 69.6 408.5 C 86.8 327.9 126.2 253.7 183.5 194.4 C 240.8 135.0 313.6 93.0 393.6 73.1" fill="none"/><path id="hB" d="M 699.9 909.9 C 781.6 870.0 849.5 806.7 894.9 728.0 C 940.3 649.3 961.2 558.8 954.9 468.2" fill="none"/><text><textPath href="#hA" startOffset="50%" text-anchor="middle">←  드래그해서 원판 돌리기  →</textPath></text><text><textPath href="#hB" startOffset="50%" text-anchor="middle">←  드래그해서 바늘 돌리기  →</textPath></text></svg>
   </div>
 
   <section class="panel">
     <p class="eyebrow">PROBABILIST</p>
-    <h1>1/N</h1>
+    <p class="big">1/N</p>
     <h2>오늘 그 사람과 마주칠 확률</h2>
     <p class="desc">마주칠 확률을 바꾸는 변수들 — 누가, 언제 나왔는지, 출발 전에 무슨 일이 있었는지, 무엇을 타고 갔는지, 어디서 갈아탔는지, 차를 잡았는지 놓쳤는지, 무엇을 하고 있었는지, 그리고 누구와. 원판이 맞물리면 변수들이 이어져 하나의 문장이 된다. 돌림판을 돌려 변수를 하나씩 바꿔 보자.</p>
-
+    <hr>
     <div class="row" id="row1"></div>
     <div class="row" id="row2"></div>
-
-    <div class="prob">
-      <p class="small">이 조합이 일어날 확률</p>
-      <p class="n" id="n"></p>
-      <p class="f" id="f"></p>
+    <hr>
+    <p class="lab">PROBABILITY OF THIS ONE DAY</p>
+    <div class="hero">
+      <div class="one"><svg id="one" aria-label="1"></svg><span>오늘 실제로 일어난<br>단 하나의 하루</span></div>
+      <div class="many">
+        <svg id="n" role="img" aria-label="3,822,059,520"></svg>
+        <span class="cap">돌림판이 만들 수 있는 하루의 경우의 수</span>
+        <div class="fl"><span id="f"></span><span id="pct"></span></div>
+      </div>
     </div>
+    <hr>
     <button class="go" id="all" type="button">
       <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M13 8a5 5 0 1 1-1.6-3.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M13.6 1.6v3.6H10" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       전체 원판 돌리기

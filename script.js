@@ -5,7 +5,7 @@ const RINGS = [
   {k:'why', lab:'BEFORE', col:'#F6D7A7', hole:-74.3, hs:16, band:[208,234], tab:-135.3, cells:[[-164.6,'친구를 기다리다'],[-134.6,'계단으로 뛰어 내려가서'],[-104.6,'평소처럼 나와서'],[-74.6,'늦잠을 자서'],[-44.6,'알람보다 먼저 일어나서'],[-14.6,'우산을 챙기느라'],[15.4,'옷을 다시 갈아입느라'],[45.4,'아침을 먹고 나와서'],[75.4,'엘리베이터가 고장나서'],[105.4,'지갑을 두고 나와서'],[135.4,'휴대폰 가지러 되돌아가서'],[165.4,'편의점에 들렀다가']]},
   {k:'ride', lab:'RIDE', col:'#E3F28A', hole:-59.5, hs:16, band:[180,206], tab:-148.5, cells:[[-179,'친구 차로 역까지 가서'],[-149,'따릉이로 역까지 가서'],[-119,'킥보드로 역까지 가서'],[-89,'신분당선을 타고'],[-59,'경의중앙선을 타고'],[-29,'2호선을 타고'],[1,'공항철도를 타고'],[31,'6호선을 타고'],[61,'시내버스를 타고'],[91,'마을버스를 타고'],[121,'택시로 역까지 가서'],[151,'운전해서 역까지 가서']]},
   {k:'transfer', lab:'TRANSFER', col:'#FFB9A3', hole:151.1, hs:20, band:[153,178], tab:109.1, cells:[[-177.2,'을지로3가에서 갈아타고'],[-147.2,'공덕에서 갈아타고'],[-117.2,'반대로 탔다가 갈아타고'],[-87.2,'환승 없이 곧장'],[-57.2,'신촌에서 갈아타고'],[-27.2,'급행으로 갈아타고'],[2.8,'종로3가에서 갈아타고'],[32.8,'잘못 내려서 다시 타고'],[62.8,'버스로 갈아타고'],[92.8,'충무로에서 갈아타고'],[122.8,'왕십리에서 갈아타고'],[152.8,'홍대입구에서 갈아타고']]},
-  {k:'timing', lab:'TIMING', col:'#A9E3D3', hole:108.1, hs:20, band:[127,151], tab:122.3, cells:[[-144.2,'30분 일찍 도착해서'],[-108.2,'15분 늦게 도착해서'],[-72.2,'정류장을 잘못 내리고'],[-36.2,'내릴 역을 깜빡하고'],[-0.2,'신호를 한 번에 건너고'],[35.8,'한 정거장 지나치고'],[71.8,'엘리베이터를 놓치고'],[107.8,'버스를 놓치고'],[143.8,'딱 맞춰 도착해서'],[179.8,'1분 일찍 도착해서']]},
+  {k:'timing', lab:'TIMING', col:'#A9E3D3', hole:108.1, hs:20, band:[127,151], tab:122.3, cells:[[-144.2,'문 닫히기 직전 올라타고'],[-108.2,'눈앞에서 놓치고'],[-72.2,'정류장을 잘못 내려서'],[-36.2,'내릴 역을 깜빡하고'],[-0.2,'신호를 한 번에 건너고'],[35.8,'한 정거장 지나쳐서'],[71.8,'엘리베이터를 놓치고'],[107.8,'버스를 놓치고'],[143.8,'딱 맞춰 도착해서'],[179.8,'1분 일찍 도착해서']]},
   {k:'doing', lab:'DOING', col:'#FFC6DD', hole:84.1, hs:18, band:[100,125], tab:135.5, cells:[[-141.1,'노래를 흥얼거리며'],[-96.1,'뛰어가면서'],[-51.1,'휴대폰만 보며'],[-6.1,'길을 물어보며'],[38.9,'친구와 통화하며'],[83.9,'이어폰을 빼고'],[128.9,'출구 앞에 서서'],[173.9,'두리번거리며']]},
   {k:'whom', lab:'WHOM', col:'#C9C2F0', hole:60.1, hs:16, band:[74,98], tab:148.7, cells:[[-168.1,'동아리 선배와'],[-123.1,'옆집 이웃과'],[-78.1,'알바 동료와'],[-33.1,'과 후배와'],[11.9,'학원 선생님과'],[56.9,'동창과'],[101.9,'교수님과'],[146.9,'같은 과 친구와']]}
 ];
@@ -15,7 +15,7 @@ const TAB_R = [355, 425];
 const RC = 333, RO = 360; // cover radius, time-ring outer radius
 // vehicles: angle of each one in Figma (deg); the exported image has one vehicle at the top (-90°)
 const TRAINS = [-82.3,-37.3,7.7,52.7,97.7,142.7,-172.3,-127.3];
-const BUSES  = [-104.9,-44.9,15.1,75.1,135.1,-164.9];
+const BUSES  = [-104.9,-14.9,75.1,165.1];
 const TRAIN_SPEED = 360 / 34;   // deg per second, clockwise, on the time ring
 const BUS_SPEED   = -360 / 46;  // opposite direction, on the cover
 const ORDER = [['who','when','why','ride'],['transfer','timing','doing','whom']];
@@ -25,7 +25,8 @@ const stage = document.getElementById('stage');
 const el = {}; stage.querySelectorAll('.L').forEach(i => el[i.dataset.k] = i);
 const th = {}; Object.keys(el).forEach(k => th[k] = 0);
 const norm = a => ((a % 360) + 540) % 360 - 180;
-const set = k => { el[k].style.transform = `rotate(${th[k]}deg)`; };
+const tabs = {}; stage.querySelectorAll('.T').forEach(i => tabs[i.dataset.t] = i);
+const set = k => { const t = `rotate(${th[k]}deg)`; el[k].style.transform = t; if (tabs[k]) tabs[k].style.transform = t; };
 const ring = k => RINGS.find(r => r.k === k);
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 let touched = false; // cards stay empty until the first turn
@@ -56,11 +57,11 @@ const icon = '<svg viewBox="0 0 16 16"><path d="M13 8a5 5 0 1 1-1.6-3.7" fill="n
 const SLOTS = Object.fromEntries(RINGS.map(r => [r.k, {lab:r.lab, col:r.col, words:r.cells.map(c => c[1])}]));
 SLOTS.when = {lab:'WHEN', col:'#FFFFFF', words:['12월 23:59에']};
 
-// fixed width per card = its longest possible keyword (layout never shifts)
+// fixed width per card = its longest possible keyword (layout never shifts); rows share the leftover space in proportion
 const meas = document.createElement('span');
-meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:700 12px \"IBM Plex Sans KR\",sans-serif';
+meas.style.cssText = 'position:absolute;visibility:hidden;white-space:nowrap;font:700 12px "IBM Plex Sans KR",sans-serif';
 document.body.appendChild(meas);
-const widthOf = words => Math.ceil(Math.max(...words.map(w => { meas.textContent = w; return meas.getBoundingClientRect().width; }))) + 18;
+const widthOf = words => Math.ceil(Math.max(...words.map(w => { meas.textContent = w; return meas.getBoundingClientRect().width; }))) + 20;
 
 const buildRow = (id, keys, tail) => {
   document.getElementById(id).innerHTML = keys.map(k => {
@@ -69,13 +70,61 @@ const buildRow = (id, keys, tail) => {
   }).join('') + (tail ? '<span class="end">마주쳤다.</span>' : '');
 };
 buildRow('row1', ORDER[0], false); buildRow('row2', ORDER[1], true);
-const sizeCards = () => { for (const k in SLOTS) document.getElementById('c-' + k).style.width = widthOf(SLOTS[k].words) + 'px'; };
+const sizeCards = () => { for (const k in SLOTS) { const w = widthOf(SLOTS[k].words); document.querySelector(`[data-slot="${k}"]`).style.flex = `${w} 1 ${w}px`; } };
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(sizeCards);
 sizeCards();
 
+/* ===== numbers as dot graphics: the yellow 1 vs the count of every possible day ===== */
+const G = {'0':['01110','10001','10011','10101','11001','10001','01110'],'1':['00100','01100','00100','00100','00100','00100','01110'],
+'2':['01110','10001','00001','00010','00100','01000','11111'],'3':['11110','00001','00001','01110','00001','00001','11110'],
+'4':['00010','00110','01010','10010','11111','00010','00010'],'5':['11111','10000','11110','00001','00001','10001','01110'],
+'6':['00110','01000','10000','11110','10001','10001','01110'],'7':['11111','00001','00010','00100','01000','01000','01000'],
+'8':['01110','10001','10001','01110','10001','10001','01110'],'9':['01110','10001','10001','01111','00001','00010','01100']};
+const COMMA = ['000','000','000','000','000','010','100'];
+const SVGNS = 'http://www.w3.org/2000/svg';
+const one = document.getElementById('one'); one.setAttribute('viewBox', '0 0 34 81');
+G['1'].forEach((row, j) => [...row].forEach((b, i) => { if (b === '1' && i > 0 && i < 4) { const c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('cx', 5 + (i - 1) * 11.6); c.setAttribute('cy', 5 + j * 11.6); c.setAttribute('r', 5); c.setAttribute('fill', '#FEFEA6'); one.appendChild(c); } }));
+
 const N = 12 * 12 * 24 * RINGS.filter(r => r.k !== 'who').reduce((p, r) => p * r.cells.length, 1);
-document.getElementById('n').textContent = '1 / ' + N.toLocaleString('en-US');
-document.getElementById('f').textContent = '= 1/12 × 1/12 × 1/24 × ' + RINGS.filter(r => r.k !== 'who').map(r => '1/' + r.cells.length).join(' × ');
+const NSTR = N.toLocaleString('en-US');                 // 3,822,059,520
+const nsvg = document.getElementById('n'), P = 5.57, R = 1.84, DOT = '#B2CBE4';
+const slots = []; let x = 0;                            // one slot per character, digits keep 35 dots each
+for (const ch of NSTR) {
+  const g = document.createElementNS(SVGNS, 'g'), cols = ch === ',' ? 3 : 5, dots = [];
+  for (let j = 0; j < 7; j++) for (let i = 0; i < cols; i++) {
+    const c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('cx', (x + i) * P + R); c.setAttribute('cy', j * P + R); c.setAttribute('r', R); c.setAttribute('fill', DOT); g.appendChild(c); dots.push(c);
+  }
+  nsvg.appendChild(g); slots.push({comma: ch === ',', dots}); x += cols + 1;
+}
+nsvg.setAttribute('viewBox', `0 0 ${(x - 1) * P - P + 2 * R} ${6 * P + 2 * R}`);
+const draw = v => {                                       // v shown right-aligned in the fixed 13-character layout
+  const s = v.toLocaleString('en-US').padStart(NSTR.length, ' ');
+  slots.forEach((sl, k) => {
+    const ch = s[k], pat = sl.comma ? (ch === ',' ? COMMA : null) : G[ch];
+    sl.dots.forEach((d, n) => { const cols = sl.comma ? 3 : 5; d.style.opacity = pat && pat[Math.floor(n / cols)][n % cols] === '1' ? 1 : 0; });
+  });
+};
+// count up fast to N while the 1 stays put
+let cu = 0;
+const countUp = () => {
+  cancelAnimationFrame(cu);
+  if (reduce) { draw(N); return; }
+  const t0 = performance.now(), D = 1900;
+  const step = now => {
+    const p = Math.min(1, (now - t0) / D), e = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+    draw(p === 1 ? N : Math.floor(N * e * (0.985 + Math.random() * 0.015)));
+    if (p < 1) cu = requestAnimationFrame(step);
+  };
+  cu = requestAnimationFrame(step);
+};
+draw(0);
+document.getElementById('f').textContent = '= 12 × 12 × 24 × ' + RINGS.filter(r => r.k !== 'who').map(r => r.cells.length).join(' × ');
+document.getElementById('pct').textContent = '1/N = ' + (100 / N).toFixed(9) + ' %';
+// start the count when the number scrolls into view (right away on desktop)
+if ('IntersectionObserver' in window) {
+  const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { io.disconnect(); setTimeout(countUp, 350); } }, {threshold: .6});
+  io.observe(nsvg);
+} else countUp();
 
 const last = {};
 const put = (k, txt) => { const c = document.getElementById('c-' + k); if (last[k] === txt) return; if (last[k] != null) { c.classList.remove('flash'); void c.offsetWidth; c.classList.add('flash'); } c.textContent = txt; last[k] = txt; };
@@ -109,7 +158,7 @@ const spin = k => (touched = true) && k === 'when' ? (spinHand('date'), spinHand
 document.querySelector('.panel').addEventListener('click', e => { const b = e.target.closest('.spin'); if (b) spin(b.dataset.k); });
 document.getElementById('all').addEventListener('click', () => {
   // cover and outer ring stay where they are; only the discs and the hands spin
-  touched = true;
+  touched = true; countUp();
   RINGS.forEach(r => spinRing(r.k));
   spinHand('date'); spinHand('time');
 });
