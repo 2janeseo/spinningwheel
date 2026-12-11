@@ -155,7 +155,8 @@ const spinHand = k => {
   tween(k, th[k] + d + 360 * (reduce ? 0 : 1 + Math.floor(Math.random() * 2)), reduce ? 1 : 2000 + Math.random() * 700);
 };
 const spin = k => (touched = true) && k === 'when' ? (spinHand('date'), spinHand('time')) : spinRing(k);
-document.querySelector('.panel').addEventListener('click', e => { const b = e.target.closest('.spin'); if (b) spin(b.dataset.k); });
+// the small button next to each label, or the card itself, spins that variable
+document.querySelector('.panel').addEventListener('click', e => { const b = e.target.closest('.spin'); if (b) return spin(b.dataset.k); const c = e.target.closest('.card'); if (c) spin(c.id.slice(2)); });
 document.getElementById('all').addEventListener('click', () => {
   // cover and outer ring stay where they are; only the discs and the hands spin
   touched = true; countUp();

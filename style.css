@@ -35,12 +35,12 @@ hr{border:0;border-top:1px solid rgba(10,13,24,.35);margin:22px 0 16px}
 .row{display:flex;gap:6px;align-items:flex-end;margin-bottom:20px}
 .row:last-of-type{margin-bottom:0}
 .slot{display:flex;flex-direction:column;gap:7px}
-.slot-head{display:flex;justify-content:space-between;align-items:center;height:14px}
+.slot-head{display:flex;justify-content:flex-start;gap:5px;align-items:center;height:14px}
 .slot-head small{font-size:10px;font-weight:700;line-height:1}
 .spin{width:14px;height:14px;border-radius:50%;border:0;padding:0;background:#1e2a4a;color:#fff;display:grid;place-items:center;cursor:pointer}
 .spin svg{width:8px;height:8px}
 .spin:focus-visible,.go:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.card{height:32px;border-radius:5px;padding:0 10px;display:flex;align-items:center;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
+.card{cursor:pointer;height:32px;border-radius:5px;padding:0 10px;display:flex;align-items:center;font-size:12px;font-weight:700;white-space:nowrap;overflow:hidden}
 .card.flash{animation:fl .45s}
 @keyframes fl{0%{filter:brightness(1.12)}100%{filter:none}}
 .end{font-size:12px;font-weight:700;height:32px;display:flex;align-items:center;padding-left:2px;white-space:nowrap;flex:none}
